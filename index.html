@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StüdyoOne Pro - Profesyonel Stüdyo Ağı</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a237e;
+            --secondary-color: #2962ff;
+            --accent-color: #ff5252;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .registration-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            margin: 50px auto;
+        }
+        
+        .header-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .logo-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .form-section {
+            padding: 40px;
+        }
+        
+        .form-title {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.25rem rgba(41, 98, 255, 0.25);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .service-item {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .service-item:hover {
+            border-color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+        
+        .service-item.selected {
+            border-color: var(--secondary-color);
+            background-color: rgba(41, 98, 255, 0.1);
+        }
+        
+        .service-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .required-field::after {
+            content: " *";
+            color: var(--accent-color);
+        }
+        
+        .info-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--secondary-color);
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="registration-card">
+                    <div class="header-section">
+                        <div class="logo">
+                            <i class="fas fa-camera-retro"></i> StüdyoOne Pro
+                        </div>
+                        <div class="logo-subtitle">
+                            Profesyonel Stüdyo İşletmecileri İşbirliği Platformu
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 class="form-title">İşletme Kayıt Formu</h3>
+                        
+                        <form id="registrationForm">
+                            <!-- Kişisel Bilgiler -->
+                            <div class="mb-4">
+                                <h5><i class="fas fa-user-circle me-2"></i>Kişisel Bilgiler</h5>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label required-field">Adınız</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label required-field">Soyadınız</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label required-field">Telefon</label>
+                                        <input type="tel" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label required-field">E-posta</label>
+                                        <input type="email" class="form-control" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- İşletme Bilgileri -->
+                            <div class="mb-4">
+                                <h5><i class="fas fa-building me-2"></i>İşletme Bilgileri</h5>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label required-field">İşletme Adı</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label required-field">Vergi Numarası</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label required-field">İl</label>
+                                        <select class="form-select" required id="citySelect">
+                                            <option value="">İl Seçiniz</option>
+                                            <option value="adana">Adana</option>
+                                            <option value="adiyaman">Adıyaman</option>
+                                            <option value="afyonkarahisar">Afyonkarahisar</option>
+                                            <option value="agri">Ağrı</option>
+                                            <option value="aksaray">Aksaray</option>
+                                            <option value="amasya">Amasya</option>
+                                            <option value="ankara">Ankara</option>
+                                            <option value="antalya">Antalya</option>
+                                            <option value="ardahan">Ardahan</option>
+                                            <option value="artvin">Artvin</option>
+                                            <option value="aydin">Aydın</option>
+                                            <option value="balikesir">Balıkesir</option>
+                                            <option value="bartin">Bartın</option>
+                                            <option value="batman">Batman</option>
+                                            <option value="bayburt">Bayburt</option>
+                                            <option value="bilecik">Bilecik</option>
+                                            <option value="bingol">Bingöl</option>
+                                            <option value="bitlis">Bitlis</option>
+                                            <option value="bolu">Bolu</option>
+                                            <option value="burdur">Burdur</option>
+                                            <option value="bursa">Bursa</option>
+                                            <option value="canakkale">Çanakkale</option>
+                                            <option value="cankiri">Çankırı</option>
+                                            <option value="corum">Çorum</option>
+                                            <option value="denizli">Denizli</option>
+                                            <option value="diyarbakir">Diyarbakır</option>
+                                            <option value="duzce">Düzce</option>
+                                            <option value="edirne">Edirne</option>
+                                            <option value="elazig">Elazığ</option>
+                                            <option value="erzincan">Erzincan</option>
+                                            <option value="erzurum">Erzurum</option>
+                                            <option value="eskisehir">Eskişehir</option>
+                                            <option value="gaziantep">Gaziantep</option>
+                                            <option value="giresun">Giresun</option>
+                                            <option value="gumushane">Gümüşhane</option>
+                                            <option value="hakkari">Hakkari</option>
+                                            <option value="hatay">Hatay</option>
+                                            <option value="igdir">Iğdır</option>
+                                            <option value="isparta">Isparta</option>
+                                            <option value="istanbul">İstanbul</option>
+                                            <option value="izmir">İzmir</option>
+                                            <option value="kahramanmaras">Kahramanmaraş</option>
+                                            <option value="karabuk">Karabük</option>
+                                            <option value="karaman">Karaman</option>
+                                            <option value="kars">Kars</option>
+                                            <option value="kastamonu">Kastamonu</option>
+                                            <option value="kayseri">Kayseri</option>
+                                            <option value="kirikkale">Kırıkkale</option>
+                                            <option value="kirklareli">Kırklareli</option>
+                                            <option value="kirsehir">Kırşehir</option>
+                                            <option value="kilis">Kilis</option>
+                                            <option value="kocaeli">Kocaeli</option>
+                                            <option value="konya">Konya</option>
+                                            <option value="kutahya">Kütahya</option>
+                                            <option value="malatya">Malatya</option>
+                                            <option value="manisa">Manisa</option>
+                                            <option value="mardin">Mardin</option>
+                                            <option value="mersin">Mersin</option>
+                                            <option value="mugla">Muğla</option>
+                                            <option value="mus">Muş</option>
+                                            <option value="nevsehir">Nevşehir</option>
+                                            <option value="nigde">Niğde</option>
+                                            <option value="ordu">Ordu</option>
+                                            <option value="osmaniye">Osmaniye</option>
+                                            <option value="rize">Rize</option>
+                                            <option value="sakarya">Sakarya</option>
+                                            <option value="samsun">Samsun</option>
+                                            <option value="siirt">Siirt</option>
+                                            <option value="sinop">Sinop</option>
+                                            <option value="sivas">Sivas</option>
+                                            <option value="sanliurfa">Şanlıurfa</option>
+                                            <option value="sirnak">Şırnak</option>
+                                            <option value="tekirdag">Tekirdağ</option>
+                                            <option value="tokat">Tokat</option>
+                                            <option value="trabzon">Trabzon</option>
+                                            <option value="tunceli">Tunceli</option>
+                                            <option value="usak">Uşak</option>
+                                            <option value="van">Van</option>
+                                            <option value="yalova" disabled style="color: #999; background-color: #f5f5f5;">Yalova</option>
+                                            <option value="yozgat">Yozgat</option>
+                                            <option value="zonguldak">Zonguldak</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label required-field">İlçe</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Adres</label>
+                                    <textarea class="form-control" rows="3"></textarea>
+                                </div>
+                            </div>
+                            
+                            <!-- Sunabileceğiniz Hizmetler -->
+                            <div class="mb-4">
+                                <h5><i class="fas fa-concierge-bell me-2"></i>Sunabileceğiniz Hizmetler</h5>
+                                <p class="text-muted">Diğer stüdyolara sunabileceğiniz hizmetleri seçin</p>
+                                <div class="services-grid" id="servicesOffered">
+                                    <div class="service-item" data-service="video-edit">
+                                        <div class="service-icon">
+                                            <i class="fas fa-film"></i>
+                                        </div>
+                                        <div>Video Edit & Kurgu</div>
+                                    </div>
+                                    <div class="service-item" data-service="photoshop">
+                                        <div class="service-icon">
+                                            <i class="fas fa-crop-alt"></i>
+                                        </div>
+                                        <div>Photoshop & Retouch</div>
+                                    </div>
+                                    <div class="service-item" data-service="color-correction">
+                                        <div class="service-icon">
+                                            <i class="fas fa-palette"></i>
+                                        </div>
+                                        <div>Renk Düzeltme</div>
+                                    </div>
+                                    <div class="service-item" data-service="video-shooting">
+                                        <div class="service-icon">
+                                            <i class="fas fa-video"></i>
+                                        </div>
+                                        <div>Video Çekim</div>
+                                    </div>
+                                    <div class="service-item" data-service="studio-rental">
+                                        <div class="service-icon">
+                                            <i class="fas fa-lightbulb"></i>
+                                        </div>
+                                        <div>Stüdyo Kiralama</div>
+                                    </div>
+                                    <div class="service-item" data-service="equipment-rental">
+                                        <div class="service-icon">
+                                            <i class="fas fa-camera"></i>
+                                        </div>
+                                        <div>Ekipman Kiralama</div>
+                                    </div>
+                                    <div class="service-item" data-service="costume-rental">
+                                        <div class="service-icon">
+                                            <i class="fas fa-tshirt"></i>
+                                        </div>
+                                        <div>Kostüm Kiralama</div>
+                                    </div>
+                                    <div class="service-item" data-service="drone">
+                                        <div class="service-icon">
+                                            <i class="fas fa-helicopter"></i>
+                                        </div>
+                                        <div>Drone Çekimi</div>
+                                    </div>
+                                    <div class="service-item" data-service="assistant">
+                                        <div class="service-icon">
+                                            <i class="fas fa-users"></i>
+                                        </div>
+                                        <div>Asistan Desteği</div>
+                                    </div>
+                                    <div class="service-item" data-service="transport">
+                                        <div class="service-icon">
+                                            <i class="fas fa-car"></i>
+                                        </div>
+                                        <div>Ulaşım Desteği</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- İhtiyaç Duyduğunuz Hizmetler -->
+                            <div class="mb-4">
+                                <h5><i class="fas fa-handshake me-2"></i>İhtiyaç Duyduğunuz Hizmetler</h5>
+                                <p class="text-muted">Diğer stüdyolardan talep edebileceğiniz hizmetleri seçin</p>
+                                <div class="services-grid" id="servicesNeeded">
+                                    <div class="service-item" data-service="video-edit">
+                                        <div class="service-icon">
+                                            <i class="fas fa-film"></i>
+                                        </div>
+                                        <div>Video Edit & Kurgu</div>
+                                    </div>
+                                    <div class="service-item" data-service="photoshop">
+                                        <div class="service-icon">
+                                            <i class="fas fa-crop-alt"></i>
+                                        </div>
+                                        <div>Photoshop & Retouch</div>
+                                    </div>
+                                    <div class="service-item" data-service="color-correction">
+                                        <div class="service-icon">
+                                            <i class="fas fa-palette"></i>
+                                        </div>
+                                        <div>Renk Düzeltme</div>
+                                    </div>
+                                    <div class="service-item" data-service="video-shooting">
+                                        <div class="service-icon">
+                                            <i class="fas fa-video"></i>
+                                        </div>
+                                        <div>Video Çekim</div>
+                                    </div>
+                                    <div class="service-item" data-service="studio-rental">
+                                        <div class="service-icon">
+                                            <i class="fas fa-lightbulb"></i>
+                                        </div>
+                                        <div>Stüdyo Kiralama</div>
+                                    </div>
+                                    <div class="service-item" data-service="equipment-rental">
+                                        <div class="service-icon">
+                                            <i class="fas fa-camera"></i>
+                                        </div>
+                                        <div>Ekipman Kiralama</div>
+                                    </div>
+                                    <div class="service-item" data-service="costume-rental">
+                                        <div class="service-icon">
+                                            <i class="fas fa-tshirt"></i>
+                                        </div>
+                                        <div>Kostüm Kiralama</div>
+                                    </div>
+                                    <div class="service-item" data-service="drone">
+                                        <div class="service-icon">
+                                            <i class="fas fa-helicopter"></i>
+                                        </div>
+                                        <div>Drone Çekimi</div>
+                                    </div>
+                                    <div class="service-item" data-service="assistant">
+                                        <div class="service-icon">
+                                            <i class="fas fa-users"></i>
+                                        </div>
+                                        <div>Asistan Desteği</div>
+                                    </div>
+                                    <div class="service-item" data-service="transport">
+                                        <div class="service-icon">
+                                            <i class="fas fa-car"></i>
+                                        </div>
+                                        <div>Ulaşım Desteği</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Onay -->
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Kullanım şartlarını</a> okudum ve kabul ediyorum
+                                    </label>
+                                </div>
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="checkbox" id="kvkk" required>
+                                    <label class="form-check-label" for="kvkk">
+                                        <a href="#" data-bs-toggle="modal" data-bs-target="#kvkkModal">KVKK aydınlatma metnini</a> okudum ve onaylıyorum
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-paper-plane me-2"></i>Başvuruyu Gönder
+                            </button>
+                            
+                            <div class="info-box">
+                                <h6><i class="fas fa-info-circle me-2"></i>Bilgilendirme</h6>
+                                <p class="mb-0">Başvurunuz incelendikten sonra fiyatlandırma ve kurulum için sizinle iletişime geçilecektir. Onay sürecinden sonra gerekli evraklar e-posta adresinize gönderilecektir.</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">StüdyoOne Pro Kullanım Şartları</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="terms-content">
+                        <h6>1. GENEL HÜKÜMLER</h6>
+                        <p>1.1. StüdyoOne Pro ("Platform"), stüdyo işletmeleri arasında hizmet paylaşımı ve işbirliği sağlamak amacıyla kurulmuş bir platformdur.</p>
+                        <p>1.2. Bu sözleşme, Platform'a üye olan tüm işletmeler için geçerlidir.</p>
+                        
+                        <h6 class="mt-4">2. ÜYELİK KOŞULLARI</h6>
+                        <p>2.1. Platform'a sadece tüzel kişilik sahibi stüdyo işletmeleri üye olabilir.</p>
+                        <p>2.2. Üyelik için gerekli tüm bilgilerin doğru ve eksiksiz doldurulması zorunludur.</p>
+                        <p>2.3. Platform, yanlış bilgi veren üyelerin üyeliğini askıya alma veya sonlandırma hakkını saklı tutar.</p>
+                        
+                        <h6 class="mt-4">3. HİZMET PAYLAŞIMI</h6>
+                        <p>3.1. Platform üyeleri, belirledikleri hizmetleri diğer üyelere sunabilir ve diğer üyelerden hizmet talep edebilir.</p>
+                        <p>3.2. Hizmet paylaşımından doğan tüm hukuki ve mali sorumluluklar ilgili taraflara aittir.</p>
+                        <p>3.3. Platform, üyeler arasındaki anlaşmazlıklarda arabuluculuk yapmayı taahhüt etmez.</p>
+                        
+                        <h6 class="mt-4">4. FİYATLANDIRMA VE ÖDEME</h6>
+                        <p>4.1. Hizmet fiyatları hizmeti sunan üye tarafından belirlenir.</p>
+                        <p>4.2. Platform, hizmet bedellerinin %10'unu komisyon olarak keser.</p>
+                        <p>4.3. Ödemeler Platform üzerinden güvenli ödeme sistemleri ile yapılır.</p>
+                        
+                        <h6 class="mt-4">5. GİZLİLİK</h6>
+                        <p>5.1. Üye bilgileri 6698 sayılı KVKK kapsamında korunmaktadır.</p>
+                        <p>5.2. Üyeler, birbirlerinin iletişim bilgilerini platform dışında kullanmamayı taahhüt eder.</p>
+                        
+                        <h6 class="mt-4">6. SORUMLULUK SINIRLAMASI</h6>
+                        <p>6.1. Platform, üyelerin sunduğu hizmetlerin kalitesinden sorumlu değildir.</p>
+                        <p>6.2. Üyeler arasında oluşan anlaşmazlıklarda Platform'un sorumluluğu sınırlıdır.</p>
+                        
+                        <h6 class="mt-4">7. SÖZLEŞMENİN FESHİ</h6>
+                        <p>7.1. Üyeler diledikleri zaman üyeliklerini sonlandırabilir.</p>
+                        <p>7.2. Platform, şartları ihlal eden üyelerin üyeliğini tek taraflı olarak sonlandırabilir.</p>
+                        
+                        <h6 class="mt-4">8. YÜRÜRLÜLÜK</h6>
+                        <p>8.1. Bu sözleşme üyelik onayı ile birlikte yürürlüğe girer.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Anladım</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KVKK Modal -->
+    <div class="modal fade" id="kvkkModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">KVKK Aydınlatma Metni</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="kvkk-content">
+                        <h6>AYDINLATMA METNİ</h6>
+                        <p><strong>Veri Sorumlusu:</strong> StüdyoOne Pro</p>
+                        <p><strong>Veri Sorumlusu Temsilcisi:</strong> [Şirket Yetkilisi]</p>
+                        
+                        <h6 class="mt-4">1. KİŞİSEL VERİLERİNİZİN TOPLANMA YÖNTEMİ VE HUKUKİ SEBEBİ</h6>
+                        <p>Kişisel verileriniz, StüdyoOne Pro platformuna üyelik başvurusu sırasında elektronik ortamda toplanmaktadır. Verilerinizin işlenme hukuki sebepleri:</p>
+                        <ul>
+                            <li>6698 sayılı Kanun'un 5/2-a maddesi uyarınca açık rızanız</li>
+                            <li>6698 sayılı Kanun'un 5/2-c maddesi uyarınca hizmet sözleşmesinin kurulması</li>
+                            <li>6698 sayılı Kanun'un 5/2-ç maddesi uyarınca yasal yükümlülüklerimizin yerine getirilmesi</li>
+                        </ul>
+                        
+                        <h6 class="mt-4">2. TOPLANAN KİŞİSEL VERİLERİNİZ</h6>
+                        <p>Platformumuz tarafından toplanan kişisel verileriniz:</p>
+                        <ul>
+                            <li><strong>Kimlik Bilgileri:</strong> Ad, soyad, T.C. kimlik numarası</li>
+                            <li><strong>İletişim Bilgileri:</strong> Telefon numarası, e-posta adresi, adres bilgileri</li>
+                            <li><strong>İşletme Bilgileri:</strong> İşletme adı, vergi numarası, faaliyet bilgileri</li>
+                            <li><strong>Finansal Bilgiler:</strong> Ödeme ve fatura bilgileri</li>
+                            <li><strong>İşlem Güvenliği Bilgileri:</strong> IP adresi, giriş çıkış bilgileri</li>
+                        </ul>
+                        
+                        <h6 class="mt-4">3. KİŞİSEL VERİLERİNİZİN İŞLENME AMAÇLARI</h6>
+                        <p>Kişisel verileriniz aşağıdaki amaçlarla işlenmektedir:</p>
+                        <ul>
+                            <li>Platform üyeliğinizin oluşturulması ve yönetilmesi</li>
+                            <li>Hizmet paylaşım süreçlerinin yürütülmesi</li>
+                            <li>Fatura ve muhasebe işlemlerinin gerçekleştirilmesi</li>
+                            <li>Yasal yükümlülüklerin yerine getirilmesi</li>
+                            <li>Platform güvenliğinin sağlanması</li>
+                            <li>Müşteri memnuniyeti ve şikayet yönetimi</li>
+                        </ul>
+                        
+                        <h6 class="mt-4">4. KİŞİSEL VERİLERİNİZİN AKTARILMASI</h6>
+                        <p>Kişisel verileriniz, yasal zorunluluklar ve hizmet sunumu kapsamında aşağıdaki taraflarla paylaşılabilir:</p>
+                        <ul>
+                            <li>Yasal mercilere (mahkemeler, savcılıklar vb.)</li>
+                            <li>Denetim kuruluşlarına</li>
+                            <li>Finansal kuruluşlara</li>
+                            <li>Vergi dairesi ve diğer kamu kurumlarına</li>
+                            <li>Platformun diğer üyelerine (sınırlı olarak)</li>
+                        </ul>
+                        
+                        <h6 class="mt-4">5. KİŞİSEL VERİLERİNİZİN KORUNMASI</h6>
+                        <p>Kişisel verileriniz, 6698 sayılı Kanun ve ilgili mevzuat hükümlerine uygun olarak:</p>
+                        <ul>
+                            <li>Güvenli sunucularda saklanmaktadır</li>
+                            <li>Yetkisiz erişime karşı korunmaktadır</li>
+                            <li>Gizlilik prensibine uygun işlenmektedir</li>
+                        </ul>
+                        
+                        <h6 class="mt-4">6. HAKLARINIZ</h6>
+                        <p>6698 sayılı Kanun'un 11. maddesi uyarınca:</p>
+                        <ul>
+                            <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme</li>
+                            <li>İşlenmişse buna ilişkin bilgi talep etme</li>
+                            <li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme</li>
+                            <li>Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme</li>
+                            <li>Eksik veya yanlış işlenmişse düzeltilmesini isteme</li>
+                            <li>Kanun'un 7. maddesinde öngörülen şartlar çerçevesinde silinmesini veya yok edilmesini isteme</li>
+                            <li>Düzeltilme, silinme veya yok edilme işlemlerinin aktarıldığı üçüncü kişilere bildirilmesini isteme</li>
+                            <li>İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme</li>
+                            <li>Kanuna aykırı olarak işlenmesi sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme</li>
+                        </ul>
+                        
+                        <h6 class="mt-4">7. DEĞİŞİKLİKLER</h6>
+                        <p>Bu aydınlatma metni, yasal düzenlemeler ve Platform politikalarındaki değişiklikler doğrultusunda güncellenebilir. Güncel versiyon her zaman Platform üzerinden erişilebilir durumda olacaktır.</p>
+                        
+                        <p class="mt-4"><strong>Son Güncelleme Tarihi:</strong> 15 Aralık 2023</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Anladım</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Service selection functions
+        let selectedServices = {
+            offered: [],
+            needed: []
+        };
+
+        function toggleService(element, type) {
+            const service = element.getAttribute('data-service');
+            element.classList.toggle('selected');
+            
+            if (element.classList.contains('selected')) {
+                selectedServices[type].push(service);
+            } else {
+                selectedServices[type] = selectedServices[type].filter(s => s !== service);
+            }
+        }
+
+        // Initialize service selection for both sections
+        document.querySelectorAll('#servicesOffered .service-item').forEach(item => {
+            item.addEventListener('click', function() {
+                toggleService(this, 'offered');
+            });
+        });
+
+        document.querySelectorAll('#servicesNeeded .service-item').forEach(item => {
+            item.addEventListener('click', function() {
+                toggleService(this, 'needed');
+            });
+        });
+
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validation
+            const requiredFields = this.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('is-invalid');
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+            });
+
+            // Check if at least one service is selected in each section
+            if (selectedServices.offered.length === 0) {
+                isValid = false;
+                alert('Lütfen en az bir hizmet sununuz.');
+            }
+
+            if (selectedServices.needed.length === 0) {
+                isValid = false;
+                alert('Lütfen en az bir hizmet ihtiyacı belirtiniz.');
+            }
+
+            if (isValid) {
+                // Show loading
+                const submitBtn = this.querySelector('.submit-btn');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Gönderiliyor...';
+                submitBtn.disabled = true;
+
+                // Simulate API call
+                setTimeout(() => {
+                    alert('Başvurunuz incelendikten sonra fiyatlandırma ve kurulum için sizinle iletişime geçilecektir. Onay sürecinden sonra gerekli evraklar e-posta adresinize gönderilecektir.');
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    this.reset();
+                    
+                    // Reset service selections
+                    document.querySelectorAll('.service-item.selected').forEach(item => {
+                        item.classList.remove('selected');
+                    });
+                    selectedServices.offered = [];
+                    selectedServices.needed = [];
+                }, 2000);
+            } else {
+                alert('Lütfen tüm zorunlu alanları doldurunuz.');
+            }
+        });
+
+        // Add invalid class removal on input
+        document.querySelectorAll('[required]').forEach(field => {
+            field.addEventListener('input', function() {
+                if (this.value.trim()) {
+                    this.classList.remove('is-invalid');
+                }
+            });
+        });
+
+        // Turkish city sorter
+        document.addEventListener('DOMContentLoaded', function() {
+            const citySelect = document.getElementById('citySelect');
+            const options = Array.from(citySelect.options);
+            
+            // Remove the first option (placeholder)
+            const placeholder = options.shift();
+            
+            // Sort options alphabetically by text
+            options.sort((a, b) => a.text.localeCompare(b.text, 'tr'));
+            
+            // Clear and re-add sorted options
+            citySelect.innerHTML = '';
+            citySelect.appendChild(placeholder);
+            options.forEach(option => citySelect.appendChild(option));
+        });
+    </script>
+</body>
+</html>
